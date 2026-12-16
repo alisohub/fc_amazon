@@ -48,11 +48,9 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
 
                 const configRate = DEPARTMENT_CONFIG[currentDep] ? DEPARTMENT_CONFIG[currentDep].targetRate : 47;
                 const configDoubleCount = DEPARTMENT_CONFIG[currentDep] ? DEPARTMENT_CONFIG[currentDep].doubleCountMode : false;
-                const configClickCount = DEPARTMENT_CONFIG[currentDep] ? DEPARTMENT_CONFIG[currentDep].clickCount : false;
                 const configSummaryPreventNums = DEPARTMENT_CONFIG[currentDep] ? DEPARTMENT_CONFIG[currentDep].summaryPreventNums : false;
 
                 const targetRate = settings.targetRate !== undefined ? settings.targetRate : configRate;
-                const clickCount = settings.clickCount !== undefined ? settings.clickCount : false;
                 const summaryPreventNums = settings.summaryPreventNums !== undefined ? settings.summaryPreventNums : true;
 
                 const isPS = currentDep === 'PS';
@@ -61,7 +59,6 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
                 handler.updateSettings({
                     targetRate: targetRate,
                     doubleCountMode: configDoubleCount,
-                    clickCount: clickCount,
                     summaryPreventNums: summaryPreventNums,
                     isPS: isPS,
                     isPSCD: isPSCD
@@ -98,16 +95,6 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
                         </div>
                     </div>
 
-                    ${configClickCount ? `
-                    <div class="sh-setting-row sh-space-between" title="${ICtexts.autoConfirmationTitle}">
-                        <span style="font-size: 12px; color: #3c4043; font-weight: 500;">${ICtexts.autoConfirmationToggleText}</span>
-                        <label class="sh-switch">
-                            <input type="checkbox" id="sh-cfg-count-click" ${clickCount ? 'checked' : ''}>
-                            <span class="sh-slider"></span>
-                        </label>
-                    </div>
-                    ` : ''}
-
                     ${configSummaryPreventNums ? `
                     <div class="sh-setting-row sh-space-between" title="${ICtexts.scannerAllowConfirmationTitle}">
                         <span style="font-size: 12px; color: #3c4043; font-weight: 500;">${ICtexts.scannerAllowConfirmationToggleText}</span>
@@ -118,14 +105,6 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
                     </div>
                     ` : ''}
                 `;
-
-                const countClickToggle = content.querySelector('#sh-cfg-count-click') as HTMLInputElement;
-                if (countClickToggle) {
-                    countClickToggle.addEventListener('change', (e: Event) => {
-                        const target = e.target as HTMLInputElement;
-                        handler.updateSettings({ clickCount: target.checked });
-                    });
-                }
 
                 const preventNumsToggle = content.querySelector('#sh-cfg-summary-prevent-nums') as HTMLInputElement;
                 if (preventNumsToggle) {

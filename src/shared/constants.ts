@@ -2,10 +2,10 @@ export const DEPARTMENT_CONFIG: Record<Department, DepartmentConfig> = {
     "FAST": { targetRate: 80, summaryPreventNums: true },
     "CRET": { targetRate: 47, summaryPreventNums: true },
     "UG":   { targetRate: 47, doubleCountMode: true, summaryPreventNums: true},
-    "REFURB": { targetRate: 30, clickCount: true},
-    "WHD": { targetRate: 25, clickCount: true, summaryPreventNums: true},
-    "PS" : { targetRate: 22.5, clickCount: true },
-    "PS(CD)" : { targetRate: 27, clickCount: true },
+    "REFURB": { targetRate: 30 },
+    "WHD": { targetRate: 25, summaryPreventNums: true},
+    "PS" : { targetRate: 22.5 },
+    "PS(CD)" : { targetRate: 27 },
     "CD" : { targetRate: 114 }
 };
 // Local Storage 

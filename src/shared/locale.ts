@@ -19,8 +19,6 @@ export interface HubLocale {
         customTimeTitle: string,
         nowTimeBtn: string,
         resetTimeBtn: string,
-        autoConfirmationToggleText: string,
-        autoConfirmationTitle: string,
         scannerAllowConfirmationToggleText: string,
         scannerAllowConfirmationTitle: string
     },
@@ -84,8 +82,6 @@ export const UA_LOCALE: HubLocale = {
         customTimeTitle: "Власний час початку зміни" ,
         nowTimeBtn: "Зараз",
         resetTimeBtn: "Скинути",
-        autoConfirmationToggleText: "Пропустити повідомлення про прибиття",
-        autoConfirmationTitle: "Автоматично пропускає повідомлення про прибиття до тота",
         scannerAllowConfirmationToggleText: "Дозволити підтвердження сканером",
         scannerAllowConfirmationTitle: "Сканування сканером більше не вмикає вибір попередніх ушкоджень, а пітдверджує та переходить до прибиття до тота"
     },
@@ -147,8 +143,6 @@ export const PL_LOCALE: HubLocale = {
         customTimeTitle: "Własna godzina rozpoczęcia zmiany" ,
         nowTimeBtn: "Teraz",
         resetTimeBtn: "Zresetować",
-        autoConfirmationToggleText: "",
-        autoConfirmationTitle: "",
         scannerAllowConfirmationToggleText: "Zezwalaj na potwierdzanie skanerem",
         scannerAllowConfirmationTitle: "Skanowanie skanerem nie włącza już wyboru wcześniejszych uszkodzeń, lecz potwierdza i przechodzi do przybycia do tota."
     },
@@ -191,22 +185,22 @@ export const PL_LOCALE: HubLocale = {
 export const UA_GRAVIS_LOCALE: HubGravisLocale = {
     initializationToast: {
         scriptName: "Gravis Automation", 
-        message: "Скрипт вже був запущений",
+        message: "v1.0.5 Успішно запущений",
     },
     repeatInitializationToast: {
         scriptName: "Gravis Automation", 
-        message: "v1.0.5 Успішно запущений",
+        message: "Скрипт вже був запущений",
     },
 };
 
 export const PL_GRAVIS_LOCALE: HubGravisLocale = {
     initializationToast: {
         scriptName: "Gravis Automation", 
-        message: "Skrypt yuż został uruchomiony",
+        message: "v1.0.5 został uruchomiony pomyślnie",
     },
     repeatInitializationToast: {
         scriptName: "Gravis Automation", 
-        message: "v1.0.5 został uruchomiony pomyślnie",
+        message: "Skrypt yuż został uruchomiony",
     },
 };
 
