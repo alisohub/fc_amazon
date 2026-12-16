@@ -80,6 +80,7 @@ declare global {
     interface Window {
         // Branch / Environment info
         __SH_BRANCH?: string;
+        __SH_LANGUAGE?: string;
 
         // Load Trackers
         __scriptHubLoaded?: boolean;

@@ -1,5 +1,6 @@
 import { TOTE_INPT_TSTID } from '@shared/constants';
 import { findInputByTestId, isInsideModal, setNativeValue, setStatusDot, showInitializationToast, triggerEnter } from '@shared/dom';
+import { HUB_LANGUAGE } from '@shared/locale';
 import { debugLog } from '@shared/utils';
 
 if (!window.__offTaskLoaded) {
@@ -78,7 +79,7 @@ if (!window.__offTaskLoaded) {
 
         const input = document.createElement('input');
         input.type = 'text';
-        input.placeholder = 'Впишіть к-сть хв до прибиття';
+        input.placeholder = HUB_LANGUAGE.offTask.inputTimePlaceholder;
         input.autocomplete = 'off';
         Object.assign(input.style, {
             padding: '6px 10px',
@@ -119,7 +120,7 @@ if (!window.__offTaskLoaded) {
                 debugLog('off-task', `Step 1 complete: ${pendingMins} mins. Waiting for tote scan.`);
                 input.value = '';
                 input.style.borderColor = '#dadce0';
-                input.placeholder = 'Відскануйте тот';
+                input.placeholder = HUB_LANGUAGE.offTask.inputTotePlaceholder;
                 input.focus();
             } else {
                 const scannedTote = input.value.trim();
@@ -143,7 +144,10 @@ if (!window.__offTaskLoaded) {
 
                 debugLog('off-task', `Timer started: tote="${toteBarcode}", duration=${timeoutMins}m`);
                 closePopup();
-                showInitializationToast('Старт OFF_TASK', `Прибиття тота ${toteBarcode} через ${timeoutMins} хв`);
+                let confirmationToast = HUB_LANGUAGE.offTask.initToast;
+                confirmationToast.scriptName += toteBarcode;
+                confirmationToast.message = timeoutMins + confirmationToast.message;
+                showInitializationToast(confirmationToast);
                 setStatusDot(DOT_ID, DOT_GREEN, true);
             }
         };

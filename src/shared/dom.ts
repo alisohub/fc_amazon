@@ -138,7 +138,12 @@ export function setStatusDot(id: string, color: string, visible: boolean): void 
     dot.style.display = visible ? 'block' : 'none';
 }
 
-export function showInitializationToast(scriptName: string, message: string): void {
+export interface InitializationToast {
+    scriptName: string,
+    message: string
+}
+
+export function showInitializationToast(parameters: InitializationToast): void {
     if (document.getElementById('sh-script-toast')) return;
 
     const toast = document.createElement('div');
@@ -168,8 +173,8 @@ export function showInitializationToast(scriptName: string, message: string): vo
     `;
 
     toast.innerHTML = `
-        <div style="font-size: 14px; font-weight: 500;">${scriptName}</div>
-        <div style="font-size: 12px; color: rgba(255, 255, 255, 0.6);">${message}</div>
+        <div style="font-size: 14px; font-weight: 500;">${parameters.scriptName}</div>
+        <div style="font-size: 12px; color: rgba(255, 255, 255, 0.6);">${parameters.message}</div>
     `;
 
     document.body.appendChild(toast);

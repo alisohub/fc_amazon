@@ -2,6 +2,7 @@ import { STORAGE_KEY_DEP, STORAGE_KEY_COUNTER, STORAGE_KEY_STATION, PKG_INPT_TST
 import { debugLog, getDebugConfig, setDebugFlag, isDevEnv, DebugScope } from '@shared/utils';
 import { HUB_STYLES } from './styles';
 import { getScriptsConfig } from './scripts';
+import { HUB_LANGUAGE } from '@shared/locale';
 
 // Bundle all scripts directly into hub.js
 import '../scripts/auto_lpn';
@@ -86,7 +87,7 @@ if (window.location.href.includes('gravis')) {
             }
             
             // Save-state for after page reload
-            const storageKey = `__sh_${scriptObj.id}_active`;
+            const storageKey = `sh_${scriptObj.id}_active`;
             localStorage.setItem(storageKey, String(isChecked));
 
             if (isChecked) {
@@ -163,6 +164,7 @@ if (window.location.href.includes('gravis')) {
 
             const hub = document.createElement('div');
             hub.id = 'sh-root';
+            const hubSettings = HUB_LANGUAGE.hubSettings;
             hub.innerHTML = `
                 <style>
                     ${HUB_STYLES}
@@ -174,18 +176,18 @@ if (window.location.href.includes('gravis')) {
                             <select id="sh-subdep-select" class="sh-dep-dropdown">
                                 ${DEPARTAMENT_OPTIONS.map(dep => `<option value="${dep}" ${currentDep === dep ? 'selected' : ''}>${dep}</option>`).join('\n                            ')}
                             </select>
-                            <label class="sh-switch" title="Toggle all scripts" style="margin: 0;">
+                            <label class="sh-switch" title="${hubSettings.toggleAllTitle}" style="margin: 0;">
                                 <input type="checkbox" id="sh-chk-all">
                                 <span class="sh-slider"></span>
                             </label>
                             <a href="https://eu-cretfc-tools-dub.dub.proxy.amazon.com/gravis" target="_blank" rel="noopener noreferrer" class="sh-url-btn">GRAVIS</a>
                             <a href="https://w.amazon.com/bin/view/Wikipedia_LCJ4/" target="_blank" rel="noopener noreferrer" class="sh-url-btn">WIKI</a>
                         </div>
-                        <button class="sh-settings-btn" id="sh-settings-toggle-btn" title="Налаштування">⚙️</button>
+                        <button class="sh-settings-btn" id="sh-settings-toggle-btn" title="${hubSettings.settingsTitle}">⚙️</button>
                     </div>
                     <div class="sh-global-settings" id="sh-global-settings">
-                        <div class="sh-global-settings-title">Налаштування панелі</div>
-                        <div class="sh-setting-row" title="Прозорість панелі">
+                        <div class="sh-global-settings-title">${hubSettings.panelSettings}</div>
+                        <div class="sh-setting-row" title="${hubSettings.panelOpacity}">
                             <span class="sh-emoji">👁️</span>
                             <input type="range" id="sh-panel-opacity" class="sh-range" min="0.1" max="1" step="0.05" value="${panelOpacity}" />
                         </div>
@@ -319,7 +321,7 @@ if (window.location.href.includes('gravis')) {
 
             document.addEventListener('keydown', (e: KeyboardEvent) => {
                 if (e.key !== 'Enter') return;
-                if (!window.__refurbLpnLoaded && !window.__gravisLoaded && !window.__clearSession) return;
+                if (!window.__refurbLpn?.isActive() && !window.__gravis?.isActive() && !window.__clearSession?.isActive()) return;
 
                 const input = e.target as HTMLInputElement;
                 if (!input || !input.matches('input')) return;
@@ -348,8 +350,8 @@ if (window.location.href.includes('gravis')) {
                             localStorage.setItem(STORAGE_SAVED.current.lpn, val);
                             localStorage.removeItem(STORAGE_SAVED.current.asin);
                             debugLog('hub', `Saved new LPN to localStorage & syncing to Gravis: ${val}`);
-                            if (window.__refurbLpn) {
-                                debugLog('hub', 'Send reufrb-lpn-updated event');
+                            if (window.__refurbLpn?.isActive()) {
+                                debugLog('hub', 'Send refurb-lpn-updated event');
                                 window.dispatchEvent(new CustomEvent("refurb-lpn-updated"));
                             }
                             window.__gravis?.sendLpn(val);
@@ -391,7 +393,7 @@ if (window.location.href.includes('gravis')) {
             if (listContainer) {
                 visibleScripts.forEach(script => {
                     const handler = script.getHandler();
-                    const storageKey = `__sh_${script.id}_active`;
+                    const storageKey = `sh_${script.id}_active`;
                     let isCurrentlyActive = handler ? localStorage.getItem(storageKey) === 'true' : false;
 
                     const card = document.createElement('div');
@@ -474,6 +476,7 @@ if (window.location.href.includes('gravis')) {
         }
 
         injectUI();
-        showInitializationToast('Скрипт успішно запущений', 'Відкрити панель: <b>Ctrl + F1</b> або нажміть на закладку ще раз')
+        const InitializationObj = HUB_LANGUAGE.hubInitToast;
+        showInitializationToast(InitializationObj)
     }
 }

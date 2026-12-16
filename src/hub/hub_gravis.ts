@@ -1,5 +1,6 @@
 import { READY_STATE } from '@shared/constants';
 import { setNativeValue, triggerEnter, sleep, showInitializationToast } from '@shared/dom';
+import { HUB_GRAVIS_LANGUAGE } from '@shared/locale';
 
 const STRICT_ASIN_REGEX = /^([B0-9][A-Z0-9]{9})$/i;
 let debugEnabled = false;
@@ -37,7 +38,8 @@ function sendMessageToMain(type: string, payload: any = null): void {
 }
 export function initGravis() {
     if (window.__gravisHubLoaded) {
-        showInitializationToast('Gravis Automation', 'Скрипт вже був запущений');
+        const InitializationObj = HUB_GRAVIS_LANGUAGE.initializationToast;
+        showInitializationToast(InitializationObj);
     } else {
         window.__gravisHubLoaded = true;
         let storedAsin: string | null = null;
@@ -175,7 +177,8 @@ export function initGravis() {
             }
         });
 
-        showInitializationToast('Gravis Automation', 'v1.0.5 Успішно запущений');
+        const RepeatInitializationObj = HUB_GRAVIS_LANGUAGE.initializationToast;
+        showInitializationToast(RepeatInitializationObj);
         sendMessageToMain('GRAVIS_READY');
         window.addEventListener('beforeunload', () => {
             sendMessageToMain('GRAVIS_CLOSED');

@@ -1,4 +1,5 @@
 import { DEPARTMENT_CONFIG } from "@shared/constants";
+import { HUB_LANGUAGE } from '@shared/locale';
 
 function createSettingsDrawer(
     renderBody: (content: HTMLElement, signal: AbortSignal) => void
@@ -13,7 +14,7 @@ function createSettingsDrawer(
         container.innerHTML = `
             <div class="sh-adv-container"></div>
             <div class="sh-adv-toggle-wrap">
-                <span class="sh-adv-text">Налаштування</span>
+                <span class="sh-adv-text">${HUB_LANGUAGE.advSettings}</span>
             </div>
         `;
 
@@ -29,12 +30,13 @@ function createSettingsDrawer(
 }
 
 export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinition[] => {
+    const ICtexts = HUB_LANGUAGE.itemCounter;
     return [
         {
             id: 'item-counter',
-            name: 'Рахувальник',
+            name: ICtexts.name,
             file: 'counter.js',
-            description: 'Рахує пачки, можете сховати з екрану за допомогою F10. Виставте перерву.',
+            description: ICtexts.description,
             getHandler: () => window.__itemCounter,
             renderSettings: createSettingsDrawer((content) => {
                 const handler = window.__itemCounter;
@@ -66,7 +68,7 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
                 });
 
                 content.innerHTML = `
-                    <div class="sh-setting-row" title="Options & Manual Edit">
+                    <div class="sh-setting-row" title="${ICtexts.breaksCountTitle}">
                         <span class="sh-emoji">🍴</span>
                         <div class="sh-opt-group">
                             <div class="sh-opt-btn ${settings.lunchBreak === 1 ? 'active' : ''}" data-val="1">1</div>
@@ -77,28 +79,28 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
                         <span class="sh-emoji">✏️</span>
                         <input type="number" id="sh-cfg-count" class="sh-input sh-input-small" min="0" value="${currentCount === 0 ? '' : currentCount}" placeholder="666" />
                     </div>
-                    <div class="sh-setting-row" title="Overlay Opacity">
+                    <div class="sh-setting-row" title="${ICtexts.overlOpacityTitle}">
                         <span class="sh-emoji">👻</span>
                         <input type="range" id="sh-cfg-opacity" class="sh-range" min="0" max="1" step="0.05" value="${settings.overlayOpacity}" />
                     </div>
-                    <div class="sh-setting-row" title="Target Rate">
+                    <div class="sh-setting-row" title="${ICtexts.targetRateTitle}">
                         <span class="sh-emoji">🎯</span>
-                        <input type="number" id="sh-cfg-target" class="sh-input sh-flex-1" min="0" value="${targetRate}" placeholder="Необхідна норма" />
+                        <input type="number" id="sh-cfg-target" class="sh-input sh-flex-1" min="0" value="${targetRate}" placeholder="${ICtexts.targetRatePlaceholder}" />
                     </div>
-                    <div class="sh-setting-row sh-mt-8 sh-space-between" title="Власний час початку зміни" style="margin-bottom: 0;">
+                    <div class="sh-setting-row sh-mt-8 sh-space-between" title="${ICtexts.customTimeTitle}" style="margin-bottom: 0;">
                         <div class="sh-flex-center-gap">
                             <span class="sh-emoji">⏱️</span>
                             <input type="text" id="sh-cfg-start-time" class="sh-input sh-time-input-small" value="${settings.customStartTime || ''}" placeholder="14:30" maxlength="5" />
                         </div>
                         <div class="sh-flex-gap">
-                            <button id="sh-btn-start-now" class="sh-time-btn">Зараз</button>
-                            <button id="sh-btn-start-reset" class="sh-time-btn">Скинути</button>
+                            <button id="sh-btn-start-now" class="sh-time-btn">${ICtexts.nowTimeBtn}</button>
+                            <button id="sh-btn-start-reset" class="sh-time-btn">${ICtexts.resetTimeBtn}</button>
                         </div>
                     </div>
 
                     ${configClickCount ? `
-                    <div class="sh-setting-row sh-space-between" title="Авто підтвердження">
-                        <span style="font-size: 12px; color: #3c4043; font-weight: 500;">Авто підтвердження</span>
+                    <div class="sh-setting-row sh-space-between" title="${ICtexts.autoConfirmationTitle}">
+                        <span style="font-size: 12px; color: #3c4043; font-weight: 500;">${ICtexts.autoConfirmationToggleText}</span>
                         <label class="sh-switch">
                             <input type="checkbox" id="sh-cfg-count-click" ${clickCount ? 'checked' : ''}>
                             <span class="sh-slider"></span>
@@ -107,8 +109,8 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
                     ` : ''}
 
                     ${configSummaryPreventNums ? `
-                    <div class="sh-setting-row sh-space-between" title="Авто підтвердження">
-                        <span style="font-size: 12px; color: #3c4043; font-weight: 500;">Дозволити підтвердження сканером</span>
+                    <div class="sh-setting-row sh-space-between" title="${ICtexts.scannerAllowConfirmationTitle}">
+                        <span style="font-size: 12px; color: #3c4043; font-weight: 500;">${ICtexts.scannerAllowConfirmationToggleText}</span>
                         <label class="sh-switch">
                             <input type="checkbox" id="sh-cfg-summary-prevent-nums" ${summaryPreventNums ? 'checked' : ''}>
                             <span class="sh-slider"></span>
@@ -244,17 +246,17 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
         },
         {
             id: 'off-task',
-            name: 'Авто-Введення (Off-Task)',
+            name: HUB_LANGUAGE.offTask.name,
             file: 'off_task.js',
-            description: 'Натисніть Alt+O, щоб задати час та відсканувати тот для авто-прибиття.',
+            description: HUB_LANGUAGE.offTask.description,
             excludeDeps: ["PS", "PS(CD)"],
             getHandler: () => window.__offTask
         },
         {
             id: 'binds',
-            name: 'Бінди',
+            name: HUB_LANGUAGE.binds.name,
             file: 'binds.js',
-            description: 'Автоматично проклікує при натисненні.<br>Натисніть на F-кнопку для запису(альтернативно F9 і F1-F7) або на слово, щоб видалити його.',
+            description: HUB_LANGUAGE.binds.description,
             excludeDeps: ["PS", "CD", "PS(CD)"],
             getHandler: () => window.__binds,
             renderSettings: createSettingsDrawer((content, signal) => {
@@ -274,23 +276,23 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
 
                             const wordsHtml = sequenceLabels.map((val: string, idx: number) => {
                                 const displayVal = val.split(/\s+/).slice(0, 2).join(' ');
-                                return `<span class="sh-bind-del-word" data-key="${key}" data-idx="${idx}" title="Видалити: ${val}">${displayVal}</span>`;
+                                return `<span class="sh-bind-del-word" data-key="${key}" data-idx="${idx}" title="${HUB_LANGUAGE.binds.deleteBtnTitle}: ${val}">${displayVal}</span>`;
                             }).join(' <span class="sh-arrow">➔</span> ');
 
                             const actionContent = sequenceLabels.length > 0
                                 ? wordsHtml
-                                : (isRecording ? '<i>Запис...</i>' : '');
+                                : (isRecording ? `<i>${HUB_LANGUAGE.binds.recordingInProgressText}</i>` : '');
 
                             const keyClasses = isRecording ? 'sh-bind-key sh-recording' : 'sh-bind-key';
 
                             return `
                                 <div class="sh-bind-row">
-                                    <div class="${keyClasses}" data-key="${key}" title="Запис / Зупинка">${key}</div>
+                                    <div class="${keyClasses}" data-key="${key}" title="${HUB_LANGUAGE.binds.recordBtnTitle}">${key}</div>
                                     <div class="sh-bind-action">${actionContent}</div>
                                 </div>
                             `;
                         }).join('')
-                        : `<div style="text-align:center; padding: 10px; font-size: 11px; color:#9aa0a6;">Наразі немає жодного бінда.</div>`;
+                        : `<div style="text-align:center; padding: 10px; font-size: 11px; color:#9aa0a6;">${HUB_LANGUAGE.binds.noBindsText}</div>`;
 
                     content.innerHTML = `<div class="sh-bind-list">${listItems}</div>`;
 
@@ -333,33 +335,33 @@ export const getScriptsConfig = (getCurrentDep: () => Department): ScriptDefinit
         },
         {
             id: 'auto-lpn',
-            name: 'Авто-LPN',
+            name: HUB_LANGUAGE.autoLpn.name,
             file: 'auto_lpn.js',
-            description: 'Автоматично відкриває "перепризначити LPN" при скануванні LPN або будь-чого іншого, окрім тота',
+            description: HUB_LANGUAGE.autoLpn.description,
             excludeDeps: ['CD', 'REFURB', 'WHD', "PS", "PS(CD)"],
             getHandler: () => window.__autoLpn
         },
         {
             id: 'refurb-lpn',
-            name: 'Aвто-LPN',
+            name: HUB_LANGUAGE.refurbLpn.name,
             file: 'auto_lpn_refurb.js',
-            description: 'Автоматично заповнює стару LPN. Нажміть кнопку перепризначення або проскануйте нову LPN',
+            description: HUB_LANGUAGE.refurbLpn.description,
             excludeDeps: ['CD', 'CRET', 'FAST', 'UG', "PS", "PS(CD)"],
             getHandler: () => window.__refurbLpn
         },
         {
             id: 'clear-session',
-            name: 'Авто-скасуй',
+            name: HUB_LANGUAGE.clearSession.name,
             file: 'clear_session.js',
-            description: 'Автоматично скасовує сесію при натисненні `us` на клавіатурі.',
+            description: HUB_LANGUAGE.clearSession.description,
             excludeDeps: ['CD', "PS", "PS(CD)"],
             getHandler: () => window.__clearSession
         },
         {
             id: 'gravis',
-            name: 'Gravis',
+            name: HUB_LANGUAGE.gravis.name,
             file: 'gravis.js',
-            description: 'Якщо штрих-код товару доступний в Gravis автоматично вставляє його у відповідне поле при натисненні F8 або при скануванні тієї самої LPN. При відкритті вкладки з Gravis активуйте скрипт в ній також.',
+            description: HUB_LANGUAGE.gravis.description,
             excludeDeps: ['CD', 'REFURB', 'WHD', "PS", "PS(CD)"],
             getHandler: () => window.__gravis
         }
